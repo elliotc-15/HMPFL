@@ -1,0 +1,181 @@
+{
+  "season": "2026",
+  "week": 12,
+  "placed": "2026-11-29",
+  "bookmaker": "Sky Bet",
+  "stake": 1.0,
+  "odds": "1591.07/1",
+  "potential_returns": 1592.07,
+  "result": "pending",
+  "note": "Acca odds are calculated from the 11 leg prices on the Sky Bet slip, and the £1 stake is assumed because the screenshots don't show the total. Dylan sat out this week.",
+  "sat_out": [
+    "Dylan"
+  ],
+  "legs": [
+    {
+      "owner": "Jack",
+      "game": "Seahawks @ 49ers",
+      "pick": "Jadarian Price over 1.5 receptions",
+      "player": "Jadarian Price",
+      "team": "Seahawks",
+      "type": "Receptions",
+      "odds": "8/11",
+      "result": "pending",
+      "live": {
+        "player": "Jadarian Price",
+        "stat": "rec",
+        "line": 1.5
+      }
+    },
+    {
+      "owner": "Joe",
+      "game": "Ravens @ Texans",
+      "pick": "Derrick Henry over 53.5 rushing yds",
+      "player": "Derrick Henry",
+      "team": "Ravens",
+      "type": "Rushing Yds",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Derrick Henry",
+        "stat": "rush_yds",
+        "line": 53.5
+      }
+    },
+    {
+      "owner": "James",
+      "game": "Saints @ Bengals",
+      "pick": "Samaje Perine over 8.5 receiving yds",
+      "player": "Samaje Perine",
+      "team": "Bengals",
+      "type": "Receiving Yds",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Samaje Perine",
+        "stat": "rec_yds",
+        "line": 8.5
+      }
+    },
+    {
+      "owner": "Morgan",
+      "game": "Jets @ Dolphins",
+      "pick": "Breece Hall over 64.5 rushing yds",
+      "player": "Breece Hall",
+      "team": "Jets",
+      "type": "Rushing Yds",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Breece Hall",
+        "stat": "rush_yds",
+        "line": 64.5
+      }
+    },
+    {
+      "owner": "Josh",
+      "game": "Giants @ Colts",
+      "pick": "Anthony Richardson over 39.5 rushing yds",
+      "player": "Anthony Richardson",
+      "team": "Colts",
+      "type": "Rushing Yds",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Anthony Richardson",
+        "stat": "rush_yds",
+        "line": 39.5
+      }
+    },
+    {
+      "owner": "Matthew",
+      "game": "Raiders @ Browns",
+      "pick": "Fernando Mendoza over 0.5 passing TDs",
+      "player": "Fernando Mendoza",
+      "team": "Raiders",
+      "type": "Passing TDs",
+      "odds": "4/9",
+      "result": "pending",
+      "live": {
+        "player": "Fernando Mendoza",
+        "stat": "pass_td",
+        "line": 0.5
+      }
+    },
+    {
+      "owner": "Ashley",
+      "game": "Patriots @ Chargers",
+      "pick": "Tommy DeVito over 0.5 interceptions",
+      "player": "Tommy DeVito",
+      "team": "Patriots",
+      "type": "Interceptions",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Tommy DeVito",
+        "stat": "int",
+        "line": 0.5
+      }
+    },
+    {
+      "owner": "Mike",
+      "game": "Falcons @ Vikings",
+      "pick": "Kirk Cousins over 1.5 passing TDs",
+      "player": "Kirk Cousins",
+      "team": "Vikings",
+      "type": "Passing TDs",
+      "odds": "4/6",
+      "result": "pending",
+      "live": {
+        "player": "Kirk Cousins",
+        "stat": "pass_td",
+        "line": 1.5
+      }
+    },
+    {
+      "owner": "Elliot",
+      "game": "Titans @ Jaguars",
+      "pick": "Nate Boerkircher anytime TD",
+      "player": "Nate Boerkircher",
+      "team": "Jaguars",
+      "type": "Anytime TD",
+      "odds": "9/2",
+      "result": "pending",
+      "live": {
+        "player": "Nate Boerkircher",
+        "stat": "tds",
+        "line": 0.5
+      }
+    },
+    {
+      "owner": "Carter",
+      "game": "Commanders @ Cardinals",
+      "pick": "Trey McBride over 60.5 receiving yds",
+      "player": "Trey McBride",
+      "team": "Cardinals",
+      "type": "Receiving Yds",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Trey McBride",
+        "stat": "rec_yds",
+        "line": 60.5
+      }
+    },
+    {
+      "owner": "Rhys",
+      "game": "Panthers @ Buccaneers",
+      "pick": "Chuba Hubbard over 66.5 rushing yds",
+      "player": "Chuba Hubbard",
+      "team": "Panthers",
+      "type": "Rushing Yds",
+      "odds": "5/6",
+      "result": "pending",
+      "live": {
+        "player": "Chuba Hubbard",
+        "stat": "rush_yds",
+        "line": 66.5
+      }
+    }
+  ]
+}
