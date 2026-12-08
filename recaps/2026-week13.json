@@ -1,0 +1,83 @@
+{
+  "season": "2026",
+  "week": 13,
+  "generated_at": "2026-12-08T22:17:16.618942+00:00",
+  "recap_text": "# HMPFL Week 13 Recap: Lockdown on Cell Block OJ\n\nThe yard was buzzing this week, inmates. Some squads broke out clean, some got shanked in the standings, and one unlucky crew just got absolutely institutionalized. Let's run the tape.\n\n## The Nail-Biter That Wasn't Really a Nail-Biter\n\nClosest game of the week belonged to Rice, Rice Baby \u2728 and the Hernandez Hitmen, settled by a 20.7-point margin \u2014 which in HMPFL terms counts as a photo finish. The Hitmen escaped 270.2\u2013249.5 behind Kirk Cousins (57.5) and Rome Odunze (52.3) pulling double duty on offense, while Carnell Tate went off for 58.4 on the other side and still wasn't enough to spring Rice Rice Baby from the block.\n\n## Massacre at Cell Block OJ\n\nIf you thought anything was close this week, meet OJ's Denver Bronco, who didn't just beat The Massage Boys \u2014 they conducted a full cavity search. 292.4 to 131.45. A 160.95-point margin. That's not a fantasy matchup, that's a warden making an example out of somebody in the yard for everyone else to see. Jordan Love (58.4) and Cam Ward (57.9) combined to torch the Massage Boys' will to live, and frankly at this point The Massage Boys should request a cellmate transfer.\n\n## Standout Performances\n\nJustin Jefferson continued his one-man crime spree for The ConVicks, dropping a ridiculous 89.3 points to help bury The Adrian BeatHisSons by 65.05. That's not a fantasy score, that's a sentencing. Elsewhere, Steve Ruggs got a franchise-saving 61.3 from Brock Purdy to spring loose from a 53.55-point beatdown of Josh Allen's Prison Cell \u2014 ironic, considering Josh Allen himself only mustered 52.2 points trying to bust his own warden out.\n\n## Other Yard Talk\n\nDUIiiiiiiii dont know jim kept their record clean (relatively speaking) with a 38.07-point win over Smack My Diggs Up, fueled by Zach Charbonnet's 50-point breakout. Meanwhile, over in the Ruggs, Drugs and TDs matchup, Glove Don't Fit, Blitz put together a 30.3-point W that probably felt closer in the box score than it did on the scoreboard.\n\nBottom line, Week 13 separated the wardens from the inmates. Some squads are clearly doing light work in general population, while others \u2014 looking squarely at The Massage Boys \u2014 are doing serious time with no parole hearing in sight. Keep your head down, check the waiver wire, and we'll see you back in the yard next week.",
+  "games": [
+    {
+      "owner_a": "Rice, Rice Baby \u2728",
+      "pts_a": 249.5,
+      "owner_b": "Hernandez Hitmen",
+      "pts_b": 270.2,
+      "margin": 20.7,
+      "winner": "Hernandez Hitmen"
+    },
+    {
+      "owner_a": "Ruggs, Drugs and TDs",
+      "pts_a": 192.6,
+      "owner_b": "Glove Don\u2019t Fit, Blitz",
+      "pts_b": 222.9,
+      "margin": 30.3,
+      "winner": "Glove Don\u2019t Fit, Blitz"
+    },
+    {
+      "owner_a": "Smack my Diggs up ",
+      "pts_a": 202.38,
+      "owner_b": "DUIiiiiiiii dont know jim",
+      "pts_b": 240.45,
+      "margin": 38.07,
+      "winner": "DUIiiiiiiii dont know jim"
+    },
+    {
+      "owner_a": "Josh Allen\u2019s Prison Cell",
+      "pts_a": 135.45,
+      "owner_b": "Steve Ruggs",
+      "pts_b": 189.0,
+      "margin": 53.55,
+      "winner": "Steve Ruggs"
+    },
+    {
+      "owner_a": "The ConVicks",
+      "pts_a": 219.05,
+      "owner_b": "The Adrian BeatHisSons",
+      "pts_b": 154.0,
+      "margin": 65.05,
+      "winner": "The ConVicks"
+    },
+    {
+      "owner_a": "OJ\u2019s Denver Bronco",
+      "pts_a": 292.4,
+      "owner_b": "The Massage Boys",
+      "pts_b": 131.45,
+      "margin": 160.95,
+      "winner": "OJ\u2019s Denver Bronco"
+    }
+  ],
+  "top_performers": [
+    {
+      "owner": "The ConVicks",
+      "player": "Justin Jefferson (WR-MIN)",
+      "points": 89.3
+    },
+    {
+      "owner": "Steve Ruggs",
+      "player": "Brock Purdy (QB-SF)",
+      "points": 61.3
+    },
+    {
+      "owner": "OJ\u2019s Denver Bronco",
+      "player": "Jordan Love (QB-GB)",
+      "points": 58.4
+    },
+    {
+      "owner": "Rice, Rice Baby \u2728",
+      "player": "Carnell Tate (WR-TEN)",
+      "points": 58.4
+    },
+    {
+      "owner": "OJ\u2019s Denver Bronco",
+      "player": "Cam Ward (QB-TEN)",
+      "points": 57.9
+    }
+  ]
+}
