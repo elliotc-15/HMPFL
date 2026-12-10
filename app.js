@@ -2356,6 +2356,20 @@ function sortSubjects(rows) {
     || b.legs - a.legs || a.key.localeCompare(b.key));
 }
 
+// Weeks between a season's first and latest slip that have no slip on file,
+// e.g. ['2026 Week 11']. Weeks before the first slip or after the latest aren't listed.
+function accaSkippedWeeks(weeks) {
+  const bySeason = {};
+  weeks.forEach(w => (bySeason[w.season] = bySeason[w.season] || new Set()).add(Number(w.week)));
+  const out = [];
+  Object.keys(bySeason).sort().forEach(season => {
+    const have = bySeason[season];
+    const max = Math.max(...have);
+    for (let wk = Math.min(...have) + 1; wk < max; wk++) if (!have.has(wk)) out.push(`${season} Week ${wk}`);
+  });
+  return out;
+}
+
 async function renderAcca() {
   const root = document.getElementById('tab-acca');
   const holder = el('div', {}, el('div', { class: 'status-msg' }, ['Counting the commissary', el('span', { class: 'blink' }, '...')]));
@@ -2396,6 +2410,14 @@ async function renderAcca() {
     statCard(fmtMoney(stats.staked), 'Total Staked', true),
     statCard(fmtMoney(stats.returned), 'Total Returned', true),
   ]));
+  // Weeks with no slip (the group didn't put a bet on) simply aren't in
+  // bets/index.json, so every count, hit rate and table above only covers weeks
+  // we actually bet. Name the gaps so nobody reads them as missing data.
+  const skipped = accaSkippedWeeks(weeks);
+  if (skipped.length) {
+    holder.appendChild(el('p', { class: 'section-desc', style: 'margin-top:10px;' },
+      `No bet placed: ${skipped.join(', ')}. Skipped weeks aren\u2019t counted anywhere on this page, so they don\u2019t drag down hit rates or count as losses.`));
+  }
 
   // --- Weekly slip browser ---
   const select = el('select', {}, weeks.map((w, i) => el('option', { value: i }, `${w.season} — Week ${w.week}`)));
