@@ -1,6 +1,11 @@
 [
   {
     "season": "2026",
+    "week": 14,
+    "file": "2026-week14.json"
+  },
+  {
+    "season": "2026",
     "week": 13,
     "file": "2026-week13.json"
   },

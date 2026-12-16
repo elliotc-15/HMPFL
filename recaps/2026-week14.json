@@ -1,0 +1,83 @@
+{
+  "season": "2026",
+  "week": 14,
+  "generated_at": "2026-12-16T04:59:13.836231+00:00",
+  "recap_text": "# HMPFL Week 14 Recap: Lockdown Report\n\nThe cellblock lights flickered this week as six matchups played out behind bars, and let me tell you \u2014 some inmates earned good behavior, while others are getting shanked in the standings.\n\n## Closest Call: A Minimum-Security Nail-Biter\n\nIn the week's tightest contest, **Rice, Rice Baby \u2728** held off **DUIiiiiiiii dont know jim** by a mere 47.4 points, 252.8 to 205.4. Okay, \"tight\" is relative in a league where scores routinely crack 250 \u2014 but by HMPFL standards, this one was basically a coin flip decided in the visiting room. Bryce Young went full warden mode with 66.6 points, and James Cook III chipped in 50.9 to help Rice Rice Baby avoid an unexpected transfer to general population.\n\n## Biggest Blowout: Solitary Confinement Special\n\nIf you thought prison was rough, try being **The Adrian BeatHisSons** this week. **Glove Don't Fit, Blitz** absolutely buried them 300.05 to 176.97, a 123.08-point beatdown that should come with its own trigger warning. Glove Don't Fit didn't just win \u2014 they committed fantasy football assault with a deadly weapon, and that weapon's name is Chuba Hubbard.\n\n## Stat Sheet Stud of the Week\n\nSpeaking of Hubbard \u2014 the man went off for a ridiculous 79.0 points, the single best individual performance in HMPFL this week. That's not a stat line, that's a prison escape. Nobody saw him coming, and by the time anyone did, he was already over the wall.\n\nNot far behind, Jaxon Smith-Njigba torched secondary after secondary for 75.7 points to carry **The Massage Boys** to a 271.15-204.2 win over **Ruggs, Drugs and TDs**, who got a respectable 53.4 from Jared Goff but couldn't keep pace.\n\nJosh Allen reminded everyone why his own team is named after him, dropping 67.4 points to help **Josh Allen's Prison Cell** overpower **Smack my Diggs up** 236.05-175.2. Jameson Williams added 54.0 of his own \u2014 that cell's got some serious earning power.\n\n## Around the Yard\n\n**OJ's Denver Bronco** cruised past the **Hernandez Hitmen** 266.95-176.87 behind Jordan Love's 59.2-point outing \u2014 OJ's finally found a getaway vehicle that actually works. Meanwhile, **Steve Ruggs** took down **The ConVicks** 253.15-184.95, with Raheim Sanders (48.4) doing his best to keep the ConVicks' commissary account funded, but it wasn't enough.\n\nFourteen weeks down. The sentences are almost up \u2014 stay locked in.",
+  "games": [
+    {
+      "owner_a": "DUIiiiiiiii dont know jim",
+      "pts_a": 205.4,
+      "owner_b": "Rice, Rice Baby \u2728",
+      "pts_b": 252.8,
+      "margin": 47.4,
+      "winner": "Rice, Rice Baby \u2728"
+    },
+    {
+      "owner_a": "Smack my Diggs up ",
+      "pts_a": 175.2,
+      "owner_b": "Josh Allen\u2019s Prison Cell",
+      "pts_b": 236.05,
+      "margin": 60.85,
+      "winner": "Josh Allen\u2019s Prison Cell"
+    },
+    {
+      "owner_a": "Ruggs, Drugs and TDs",
+      "pts_a": 204.2,
+      "owner_b": "The Massage Boys",
+      "pts_b": 271.15,
+      "margin": 66.95,
+      "winner": "The Massage Boys"
+    },
+    {
+      "owner_a": "The ConVicks",
+      "pts_a": 184.95,
+      "owner_b": "Steve Ruggs",
+      "pts_b": 253.15,
+      "margin": 68.2,
+      "winner": "Steve Ruggs"
+    },
+    {
+      "owner_a": "OJ\u2019s Denver Bronco",
+      "pts_a": 266.95,
+      "owner_b": "Hernandez Hitmen",
+      "pts_b": 176.87,
+      "margin": 90.08,
+      "winner": "OJ\u2019s Denver Bronco"
+    },
+    {
+      "owner_a": "The Adrian BeatHisSons",
+      "pts_a": 176.97,
+      "owner_b": "Glove Don\u2019t Fit, Blitz",
+      "pts_b": 300.05,
+      "margin": 123.08,
+      "winner": "Glove Don\u2019t Fit, Blitz"
+    }
+  ],
+  "top_performers": [
+    {
+      "owner": "Glove Don\u2019t Fit, Blitz",
+      "player": "Chuba Hubbard (RB-CAR)",
+      "points": 79.0
+    },
+    {
+      "owner": "The Massage Boys",
+      "player": "Jaxon Smith-Njigba (WR-SEA)",
+      "points": 75.7
+    },
+    {
+      "owner": "Josh Allen\u2019s Prison Cell",
+      "player": "Josh Allen (QB-BUF)",
+      "points": 67.4
+    },
+    {
+      "owner": "Rice, Rice Baby \u2728",
+      "player": "Bryce Young (QB-CAR)",
+      "points": 66.6
+    },
+    {
+      "owner": "OJ\u2019s Denver Bronco",
+      "player": "Jordan Love (QB-GB)",
+      "points": 59.2
+    }
+  ]
+}
