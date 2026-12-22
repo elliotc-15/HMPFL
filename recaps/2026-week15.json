@@ -1,0 +1,67 @@
+{
+  "season": "2026",
+  "week": 15,
+  "generated_at": "2026-12-22T17:55:15.485455+00:00",
+  "recap_text": "HMPFL Week 15 Recap: Lockdown Edition\n\nNo time off for good behavior this week, gentlemen. Four games went down in His Majesty's yard, and not a single one came within shouting distance of a nail-biter. Every match this week was a full cavity search \u2014 someone got got, and got got hard.\n\nThe \"Closest\" Game (Loosely Speaking)\n\nIf we're handing out the \"least embarrassing loss\" award, it goes to The Adrian BeatHisSons, who fell to Steve Ruggs 247.15\u2013184.55. A 62.6-point margin was somehow the tightest contest of the week, which tells you everything you need to know about how Week 15 went down. Brock Purdy quietly torched the joint for 55.2 for Ruggs, who's starting to look less like a guy doing a bid and more like a guy running the cell block.\n\nThe Biggest Blowout\n\nRice, Rice Baby \u2728 didn't just win \u2014 they staged a full-on riot, demolishing the Hernandez Hitmen 262.65\u2013168.98, a 93.67-point massacre. The weapon of choice? A two-QB wrecking crew nobody saw coming: Bryce Young dropped a jaw-dropping 74.3 points, with Caleb Williams right behind him at 69.4. That's nearly 144 points from the quarterback position alone \u2014 the kind of stat line that gets you transferred to solitary for your own safety. Hernandez Hitmen never had a chance; they were just doing time while the warden ran up the score.\n\nHonorable Mention Beatdown\n\nOJ's Denver Bronco also went full lockdown mode, dropping 291.1 points on The Massage Boys in a 71.45-point shellacking. Tetairoa McMillan (64.7) and Jordan Love (54.4) combined to make this one of the highest-scoring teams of the week, proving OJ's roster isn't just surviving the yard \u2014 it's running protection for the whole block.\n\nOther Storylines\n\nJosh Allen's Prison Cell got out-gunned by Ruggs, Drugs and TDs 252.9\u2013177.4, despite Josh Allen himself putting up a very respectable 62.5. Unfortunately, Blake Corum (50.8) and Dak Prescott (49.2) were enough firepower on the other side to keep that cell locked down tight.\n\nBottom line: Week 15 had zero mercy and zero parole. If your team got run over this week, don't worry \u2014 there's always next week to earn back some yard time. For everyone else... keep running the prison, wardens.",
+  "games": [
+    {
+      "owner_a": "The Adrian BeatHisSons",
+      "pts_a": 184.55,
+      "owner_b": "Steve Ruggs",
+      "pts_b": 247.15,
+      "margin": 62.6,
+      "winner": "Steve Ruggs"
+    },
+    {
+      "owner_a": "OJ\u2019s Denver Bronco",
+      "pts_a": 291.1,
+      "owner_b": "The Massage Boys",
+      "pts_b": 219.65,
+      "margin": 71.45,
+      "winner": "OJ\u2019s Denver Bronco"
+    },
+    {
+      "owner_a": "Ruggs, Drugs and TDs",
+      "pts_a": 252.9,
+      "owner_b": "Josh Allen\u2019s Prison Cell",
+      "pts_b": 177.4,
+      "margin": 75.5,
+      "winner": "Ruggs, Drugs and TDs"
+    },
+    {
+      "owner_a": "Rice, Rice Baby \u2728",
+      "pts_a": 262.65,
+      "owner_b": "Hernandez Hitmen",
+      "pts_b": 168.98,
+      "margin": 93.67,
+      "winner": "Rice, Rice Baby \u2728"
+    }
+  ],
+  "top_performers": [
+    {
+      "owner": "Rice, Rice Baby \u2728",
+      "player": "Bryce Young (QB-CAR)",
+      "points": 74.3
+    },
+    {
+      "owner": "Rice, Rice Baby \u2728",
+      "player": "Caleb Williams (QB-CHI)",
+      "points": 69.4
+    },
+    {
+      "owner": "OJ\u2019s Denver Bronco",
+      "player": "Tetairoa McMillan (WR-CAR)",
+      "points": 64.7
+    },
+    {
+      "owner": "Josh Allen\u2019s Prison Cell",
+      "player": "Josh Allen (QB-BUF)",
+      "points": 62.5
+    },
+    {
+      "owner": "Steve Ruggs",
+      "player": "Brock Purdy (QB-SF)",
+      "points": 55.2
+    }
+  ]
+}
