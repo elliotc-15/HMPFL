@@ -1,0 +1,83 @@
+{
+  "season": "2026",
+  "week": 16,
+  "generated_at": "2026-12-29T18:41:26.837704+00:00",
+  "recap_text": "# HMPFL Week 16 Recap: Lockdown Edition\n\nThe holidays are over, playoff fates are sealed, and Cell Block HMPFL just had itself a wild final stretch before the postseason. Grab your tray and let's walk the yard.\n\n## Closest Call: A Photo Finish at Fence-Level\n\nThe tightest race of the week belonged to **OJ's Denver Bronco** and **Smack my Diggs up**, who went toe-to-toe in a 212.2 to 235.65 nail-biter. Bo Nix (45.1) and George Pickens (43.6) combined to bust Smack my Diggs up out of a jam, while Braelon Allen's 43.0 kept OJ's crew within shouting distance \u2014 but ultimately this one ended in an escorted transfer to the loss column.\n\n## Biggest Blowout: Solitary Confinement\n\nSomebody alert the warden, because **Glove Don't Fit, Blitz** just put **Steve Ruggs** in the hole \u2014 a 93.5-point beatdown, 239.15 to a measly 145.65. That's not a loss, that's a strip search. Steve Ruggs needs to lawyer up and appeal this one straight to the commissioner's office.\n\nNot far behind, **Ruggs, Drugs and TDs** absolutely torched **The ConVicks** 257.3 to 186.2, a 71.1-point smackdown fueled by Ashton Jeanty's 44.9. The ConVicks may want to start planning their commissary spending for next season already.\n\n## Performance of the Week: Big Perine Energy\n\nWhile everyone was watching the headliners, **Samaje Perine** quietly dropped a **61.7-point riot** for The Adrian BeatHisSons, pairing with Caleb Douglas (44.0) for an absolute murder of the Hernandez Hitmen (244.2\u2013215.0). That's the kind of combo that gets you early release for good behavior.\n\nJosh Allen also threw for 51.6 points in a losing effort for Josh Allen's Prison Cell \u2014 proof that even elite quarterbacking can't always spring you from lockup when your supporting cast is on lockdown (160.18 total, yikes).\n\n## Other Notables\n\nThe Massage Boys handled business against Josh Allen's Prison Cell behind Jaxon Smith-Njigba's 42.9, while DUIiiiiiiii dont know jim rode a Croskey-Merritt/Gibbs backfield tandem (45.9 & 43.8) to a comfortable 43.2-point win over Rice, Rice Baby.\n\nPlayoffs are closing in, inmates \u2014 keep your nose clean and your lineups sharper than a shiv. See y'all in Week 17.",
+  "games": [
+    {
+      "owner_a": "OJ\u2019s Denver Bronco",
+      "pts_a": 212.2,
+      "owner_b": "Smack my Diggs up ",
+      "pts_b": 235.65,
+      "margin": 23.45,
+      "winner": "Smack my Diggs up "
+    },
+    {
+      "owner_a": "The Adrian BeatHisSons",
+      "pts_a": 244.2,
+      "owner_b": "Hernandez Hitmen",
+      "pts_b": 215.0,
+      "margin": 29.2,
+      "winner": "The Adrian BeatHisSons"
+    },
+    {
+      "owner_a": "DUIiiiiiiii dont know jim",
+      "pts_a": 205.15,
+      "owner_b": "Rice, Rice Baby \u2728",
+      "pts_b": 161.95,
+      "margin": 43.2,
+      "winner": "DUIiiiiiiii dont know jim"
+    },
+    {
+      "owner_a": "The Massage Boys",
+      "pts_a": 216.6,
+      "owner_b": "Josh Allen\u2019s Prison Cell",
+      "pts_b": 160.18,
+      "margin": 56.42,
+      "winner": "The Massage Boys"
+    },
+    {
+      "owner_a": "The ConVicks",
+      "pts_a": 186.2,
+      "owner_b": "Ruggs, Drugs and TDs",
+      "pts_b": 257.3,
+      "margin": 71.1,
+      "winner": "Ruggs, Drugs and TDs"
+    },
+    {
+      "owner_a": "Glove Don\u2019t Fit, Blitz",
+      "pts_a": 239.15,
+      "owner_b": "Steve Ruggs",
+      "pts_b": 145.65,
+      "margin": 93.5,
+      "winner": "Glove Don\u2019t Fit, Blitz"
+    }
+  ],
+  "top_performers": [
+    {
+      "owner": "The Adrian BeatHisSons",
+      "player": "Samaje Perine (RB-CIN)",
+      "points": 61.7
+    },
+    {
+      "owner": "Josh Allen\u2019s Prison Cell",
+      "player": "Josh Allen (QB-BUF)",
+      "points": 51.6
+    },
+    {
+      "owner": "DUIiiiiiiii dont know jim",
+      "player": "Jacory Croskey-Merritt (RB-WAS)",
+      "points": 45.9
+    },
+    {
+      "owner": "Smack my Diggs up ",
+      "player": "Bo Nix (QB-DEN)",
+      "points": 45.1
+    },
+    {
+      "owner": "Ruggs, Drugs and TDs",
+      "player": "Ashton Jeanty (RB-LV)",
+      "points": 44.9
+    }
+  ]
+}
