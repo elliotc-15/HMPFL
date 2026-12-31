@@ -828,6 +828,59 @@ async function renderAlltime() {
     el('div', { class: 'table-wrap' }, table),
   ]));
   makeSortable(table);
+  root.appendChild(renderPlayoffAppearances(liveAlltime));
+}
+
+// Playoff appearances per inmate: how often, which years, and the current
+// run. A season counts as an appearance when the inmate has a playoff record
+// for it (spreadsheet years) or appears in Sleeper's winners bracket.
+function renderPlayoffAppearances(liveAlltime) {
+  const years = Object.keys(SEASON_DATA).filter(y => Object.keys(SEASON_DATA[y]).length).sort();
+  const rows = liveAlltime.map(o => {
+    const played = years.filter(y => SEASON_DATA[y][o.owner] && (SEASON_DATA[y][o.owner].wins || 0) + (SEASON_DATA[y][o.owner].losses || 0) > 0);
+    const made = played.filter(y => typeof SEASON_DATA[y][o.owner].playoff_wins === 'number');
+    // Current run, counted back from the inmate's most recent season.
+    let run = 0;
+    const madeLast = played.length && made.includes(played[played.length - 1]);
+    for (let i = played.length - 1; i >= 0 && made.includes(played[i]) === madeLast; i--) run++;
+    return { owner: o.owner, apps: made.length, seasons: played.length, rate: played.length ? made.length / played.length : 0,
+      made, playedSet: new Set(played), madeLast, run, pw: o.playoff_wins || 0, pl: o.playoff_losses || 0, titles: o.overall_winner || 0,
+      active: played.includes(years[years.length - 1]) };
+  }).filter(r => r.seasons > 0).sort((a, b) => b.apps - a.apps || b.rate - a.rate || a.owner.localeCompare(b.owner));
+
+  const table = el('table', {}, [
+    el('thead', {}, el('tr', {}, [
+      th('Inmate', 'owner', 'str'), th('Apps', 'apps'), th('Seasons', 'seasons'), th('Rate', 'rate'),
+      th('Playoff W-L', 'pw'), th('Titles', 'titles'), th('Current Run', 'run'), el('th', {}, 'Years Made'),
+    ])),
+    el('tbody', {}, rows.map(r => {
+      const tr = el('tr', {}, [
+        el('td', { class: 'owner-cell' }, r.owner),
+        el('td', { class: 'num-cell' }, el('strong', {}, String(r.apps))),
+        el('td', { class: 'num-cell' }, r.seasons),
+        el('td', { class: 'num-cell' }, el('div', { class: 'rate-cell' }, [
+          el('div', { class: 'rate-bar' }, el('div', { style: `width:${Math.round(r.rate * 100)}%;` })),
+          el('span', { style: 'min-width:34px;text-align:right;' }, `${Math.round(r.rate * 100)}%`),
+        ])),
+        el('td', { class: 'num-cell' }, `${r.pw}-${r.pl}`),
+        el('td', { class: 'num-cell' }, r.titles ? `🏆 ${r.titles}` : '0'),
+        el('td', { style: `white-space:nowrap;color:${r.madeLast ? '#6fd49b' : 'var(--rust-bright)'};` },
+          r.active ? (r.madeLast ? `Made last ${r.run}` : `Missed last ${r.run}`) : el('span', { style: 'color:var(--paper-dim);' }, 'Released')),
+        el('td', {}, el('div', { class: 'year-chips' }, years.map(y => el('span', {
+          class: 'year-chip' + (r.made.includes(y) ? ' made' : r.playedSet.has(y) ? '' : ' absent'),
+          title: r.made.includes(y) ? `${y}: made the playoffs` : r.playedSet.has(y) ? `${y}: missed` : `${y}: not in the league`,
+        }, `'${y.slice(2)}`)))),
+      ]);
+      Object.assign(tr.dataset, { owner: r.owner, apps: r.apps, seasons: r.seasons, rate: r.rate, pw: r.pw, titles: r.titles, run: r.madeLast ? r.run : -r.run });
+      return tr;
+    })),
+  ]);
+  makeSortable(table);
+  return el('div', { class: 'panel', 'data-file-no': 'FILE 02B' }, [
+    el('h2', { class: 'section-title' }, 'Playoff Appearances'),
+    el('p', { class: 'section-desc' }, 'How many times each inmate has made the playoffs, as a share of the seasons they played. Lit-up years are playoff seasons; dimmed years are seasons they weren’t in the league. Current Run counts back from their latest season. Click a column header to sort.'),
+    el('div', { class: 'table-wrap' }, table),
+  ]);
 }
 function th(label, key, type) {
   const t = el('th', { 'data-key': key }, label);
