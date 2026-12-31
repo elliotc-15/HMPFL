@@ -387,6 +387,14 @@ select:focus, input:focus{outline:2px solid var(--jumpsuit); outline-offset:1px;
 .champ-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
 .champ-li{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--paper); padding:3px 0;}
 @media (max-width:640px){ .champ-cols{grid-template-columns:1fr;} .tape-row{font-size:11px;} }
+/* ===== PLAYOFF APPEARANCES ===== */
+.rate-cell{display:flex; align-items:center; gap:8px; justify-content:flex-end;}
+.rate-bar{width:60px; height:6px; background:var(--line);}
+.rate-bar div{height:100%; background:var(--jumpsuit-bright);}
+.year-chips{display:flex; gap:3px; flex-wrap:nowrap;}
+.year-chip{font-family:'IBM Plex Mono',monospace; font-size:10px; padding:2px 4px; border:1px solid var(--line); color:var(--paper-dim);}
+.year-chip.made{background:rgba(255,117,31,0.18); border-color:var(--jumpsuit-bright); color:var(--paper);}
+.year-chip.absent{opacity:0.25; border-style:dashed;}
 /* ===== FOOTER ===== */
 footer{
   text-align:center; padding:30px 20px; font-family:'IBM Plex Mono',monospace;
@@ -468,7 +476,7 @@ footer{
 <footer>HMPFL DEPT. OF CORRECTIONS · RECORDS DIVISION · DATA FROM SLEEPER API + LEAGUE ARCHIVES</footer>
 
 <!-- Bump ?v= whenever app.js or data.js changes so phones fetch the new copy instead of a cached one. -->
-<script src="data.js?v=2026-12-31"></script>
-<script src="app.js?v=2026-12-31a"></script>
+<script src="data.js?v=2026-12-31b"></script>
+<script src="app.js?v=2026-12-31b"></script>
 </body>
 </html>
