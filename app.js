@@ -419,6 +419,7 @@ const HOME_BLURB = 'Est. 2014, His Majesty’s Prison Fantasy League has process
 
 async function renderHome() {
   const root = document.getElementById('tab-home');
+  root.appendChild(el('div', { id: 'champWeekHolder' }));
   root.appendChild(el('div', { class: 'panel', 'data-file-no': 'FILE 01' }, [
     el('h2', { class: 'section-title' }, 'Booking Report'),
     el('p', { class: 'recap-prose', style: 'font-size:14px;' }, HOME_BLURB),
@@ -454,12 +455,167 @@ async function renderHome() {
     const seasons = await loadSleeperHistory();
     const latest = seasons[seasons.length - 1];
     renderHomeStandings(latest);
+    renderChampionshipWeek(latest).catch(() => { /* the hype card is a bonus; Home works without it */ });
     await renderHomeMatchups(latest);
   } catch (e) {
     document.getElementById('homeStatus').innerHTML = '';
     document.getElementById('homeStatus').appendChild(
       el('div', { class: 'status-msg error' }, 'Could not reach Sleeper right now. The cell doors are jammed — try refreshing.')
     );
+  }
+}
+// ===========================================================
+// CHAMPIONSHIP WEEK — a fight card at the top of Home whenever the current
+// season's final is set. Before kick-off it's a tale of the tape; once the
+// final week starts it becomes a live scoreboard (refreshing every minute
+// while Home is open); once Sleeper settles it, a champion's banner.
+// ===========================================================
+let champWeekTimer = null;
+async function renderChampionshipWeek(latest) {
+  const holder = document.getElementById('champWeekHolder');
+  if (!holder || !latest) return;
+  const lid = latest.league.league_id;
+  const pws = (latest.league.settings || {}).playoff_week_start || 15;
+  const [bracket, state] = await Promise.all([sleeperFetch(`/league/${lid}/winners_bracket`), sleeperFetch('/state/nfl')]);
+  const final = (bracket || []).find(m => m.p === 1 && m.t1 && m.t2);
+  if (!final) return;
+  // Only for the season in play: once next season starts, the card goes away.
+  if (String(state.season) !== String(latest.league.season) && !final.w) return;
+  const finalWeek = pws + final.r - 1;
+  const nameOf = rid => canonicalOwnerNameForRoster(rid, latest);
+  const ids = [final.t1, final.t2];
+  const names = ids.map(nameOf);
+
+  // --- tale of the tape ---
+  const standings = latest.rosters.map(r => ({ rid: r.roster_id, w: r.settings.wins || 0, l: r.settings.losses || 0,
+    pf: (r.settings.fpts || 0) + (r.settings.fpts_decimal || 0) / 100 })).sort((a, b) => b.w - a.w || b.pf - a.pf);
+  const seed = rid => standings.findIndex(x => x.rid === rid) + 1;
+  const rec = rid => standings.find(x => x.rid === rid);
+  const regWeeks = await Promise.all(Array.from({ length: pws - 1 }, (_, i) => sleeperFetch(`/league/${lid}/matchups/${i + 1}`).catch(() => [])));
+  const playoffWeeks = await Promise.all(Array.from({ length: final.r - 1 }, (_, i) => sleeperFetch(`/league/${lid}/matchups/${pws + i}`).catch(() => [])));
+  const ptsIn = (week, rid) => { const e = (week || []).find(x => x.roster_id === rid); return e ? e.points || 0 : 0; };
+  const form = rid => regWeeks.slice(-4).map(w => ptsIn(w, rid));
+  const best = rid => Math.max(...regWeeks.map(w => ptsIn(w, rid)));
+  // Season meetings between the two finalists.
+  const meetings = [];
+  regWeeks.forEach((w, i) => {
+    const a = (w || []).find(x => x.roster_id === ids[0]), b = (w || []).find(x => x.roster_id === ids[1]);
+    if (a && b && a.matchup_id != null && a.matchup_id === b.matchup_id) meetings.push({ week: i + 1, a: a.points, b: b.points });
+  });
+  // Road to the final.
+  const road = rid => (bracket || []).filter(m => m.r < final.r && (m.t1 === rid || m.t2 === rid)).map(m => {
+    const opp = m.t1 === rid ? m.t2 : m.t1;
+    return `${m.r === final.r - 1 ? 'Semi-final' : m.r === 1 ? 'Quarter-final' : 'Round ' + m.r}: beat ${nameOf(opp)} ${fmt(ptsIn(playoffWeeks[m.r - 1], rid))}–${fmt(ptsIn(playoffWeeks[m.r - 1], opp))}`;
+  });
+  const hadBye = rid => !(bracket || []).some(m => m.r === 1 && (m.t1 === rid || m.t2 === rid));
+  // Star players: most started points in the regular season.
+  const dir = await getPlayerDirectory();
+  const stars = rid => {
+    const tot = {};
+    regWeeks.forEach(w => { const e = (w || []).find(x => x.roster_id === rid); if (!e) return;
+      (e.starters || []).forEach(pid => { const v = (e.players_points || {})[pid]; if (typeof v === 'number') tot[pid] = (tot[pid] || 0) + v; }); });
+    return Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([pid, v]) => `${playerLabel(dir, pid)} · ${fmt(v, 0)}`);
+  };
+  let allTime = null;
+  try { const h = await buildH2HRecords(); allTime = h.record[[...names].sort().join('|')] || null; } catch (e) { /* optional */ }
+  const liveAll = await getLiveAlltime().catch(() => []);
+  const titles = n => (liveAll.find(o => o.owner === n) || {}).overall_winner || 0;
+
+  const side = i => {
+    const rid = ids[i], r = rec(rid);
+    return { name: names[i], seed: seed(rid), rec: `${r.w}-${r.l}`, pf: r.pf, ppg: r.pf / Math.max(1, r.w + r.l), best: best(rid),
+      form: form(rid), road: hadBye(rid) ? ['Quarter-final: bye (top-two seed)', ...road(rid)] : road(rid), stars: stars(rid), titles: titles(names[i]),
+      h2h: allTime ? (allTime[names[i]] || 0) : 0 };
+  };
+  const A = side(0), B = side(1);
+  const seasonSeries = meetings.length ? `${meetings.filter(m => m.a > m.b).length}-${meetings.filter(m => m.b > m.a).length}` : '—';
+
+  // Hype lines built from the facts.
+  const lines = [];
+  const chasers = [A, B].filter(x => !x.titles);
+  if (chasers.length === 2) lines.push(`Someone lifts the trophy for the first time — neither finalist has won it before.`);
+  else if (chasers.length === 1) {
+    const vet = [A, B].find(x => x.titles);
+    lines.push(`${chasers[0].name} is chasing a first-ever title; ${vet.name} already has ${vet.titles} on the cell wall.`);
+  } else lines.push(`Two former champions: ${A.name} (${A.titles}) and ${B.name} (${B.titles}). Somebody's adding to the collection.`);
+  if (meetings.length) lines.push(`They met ${meetings.length === 1 ? 'once' : meetings.length + ' times'} this season — ${meetings.map(m => `Week ${m.week}: ${m.a > m.b ? A.name : B.name} ${fmt(Math.max(m.a, m.b))}–${fmt(Math.min(m.a, m.b))}`).join(', ')}.`);
+  if (allTime && allTime.meetings) {
+    const [lead, trail] = A.h2h >= B.h2h ? [A, B] : [B, A];
+    if (trail.h2h === 0 && lead.h2h >= 2) lines.push(`${trail.name} has never beaten ${lead.name} on Sleeper — ${lead.h2h} meetings, ${lead.h2h} defeats. There's no better time to break the streak.`);
+    else lines.push(`Sleeper-era series: ${A.name} ${A.h2h}–${B.h2h} ${B.name} across ${allTime.meetings} meetings.`);
+  }
+  if (A.seed === 1 || B.seed === 1) lines.push(`The #${Math.min(A.seed, B.seed)} seed vs the #${Math.max(A.seed, B.seed)} seed — the regular season's best two have made it all the way.`);
+
+  const tapeRow = (label, a, b, cmp) => {
+    const winA = cmp === 'hi' ? a.v > b.v : cmp === 'lo' ? a.v < b.v : false;
+    const winB = cmp === 'hi' ? b.v > a.v : cmp === 'lo' ? b.v < a.v : false;
+    return el('div', { class: 'tape-row' }, [
+      el('div', { class: 'tape-val' + (winA ? ' edge' : '') }, a.t),
+      el('div', { class: 'tape-lbl' }, label),
+      el('div', { class: 'tape-val right' + (winB ? ' edge' : '') }, b.t),
+    ]);
+  };
+
+  // Live / final scores for the championship week.
+  const finalScores = async () => {
+    const wk = await sleeperFetch(`/league/${lid}/matchups/${finalWeek}`).catch(() => []);
+    return [ptsIn(wk, ids[0]), ptsIn(wk, ids[1])];
+  };
+  const stdDev = await getScoreStdDev().catch(() => 35);
+
+  function draw(scores) {
+    const [pa, pb] = scores;
+    const started = pa + pb > 0;
+    holder.innerHTML = '';
+    const settled = !!final.w;
+    const champ = settled ? nameOf(final.w) : null;
+    const card = el('div', { class: 'panel champ-card', 'data-file-no': `FINAL · WEEK ${finalWeek}` });
+    card.appendChild(el('div', { class: 'champ-kicker' }, settled ? `${latest.league.season} Champion` : started ? '🔴 Live · Championship Week' : `🏆 Championship Week · ${latest.league.season}`));
+    if (settled) {
+      card.appendChild(el('div', { class: 'champ-crowned' }, `🏆 ${champ}`));
+      card.appendChild(el('p', { class: 'champ-sub' }, `${champ} beat ${champ === A.name ? B.name : A.name} ${fmt(Math.max(pa, pb))}–${fmt(Math.min(pa, pb))} to take the ${latest.league.season} title.`));
+    }
+    card.appendChild(el('div', { class: 'champ-fight' }, [
+      el('div', { class: 'champ-side' }, [el('div', { class: 'champ-seed' }, `#${A.seed} seed`), el('div', { class: 'champ-name' }, A.name), el('div', { class: 'champ-rec' }, A.rec),
+        started || settled ? el('div', { class: 'champ-score' }, fmt(pa)) : null]),
+      el('div', { class: 'champ-vs' }, 'VS'),
+      el('div', { class: 'champ-side' }, [el('div', { class: 'champ-seed' }, `#${B.seed} seed`), el('div', { class: 'champ-name' }, B.name), el('div', { class: 'champ-rec' }, B.rec),
+        started || settled ? el('div', { class: 'champ-score' }, fmt(pb)) : null]),
+    ]));
+    if (started && !settled) {
+      const pA = estimateWinProb(pa, pb, stdDev);
+      card.appendChild(winProbBar(Math.round(pA * 100), 100 - Math.round(pA * 100)));
+    }
+    if (!settled) card.appendChild(el('div', { class: 'champ-hype' }, lines.map(l => el('p', {}, l))));
+    card.appendChild(el('h3', { class: 'champ-h' }, 'Tale of the Tape'));
+    card.appendChild(el('div', { class: 'tape' }, [
+      tapeRow('Regular season', { t: A.rec, v: A.seed }, { t: B.rec, v: B.seed }, 'lo'),
+      tapeRow('Points for', { t: fmt(A.pf, 0), v: A.pf }, { t: fmt(B.pf, 0), v: B.pf }, 'hi'),
+      tapeRow('Points / week', { t: fmt(A.ppg), v: A.ppg }, { t: fmt(B.ppg), v: B.ppg }, 'hi'),
+      tapeRow('Best week', { t: fmt(A.best), v: A.best }, { t: fmt(B.best), v: B.best }, 'hi'),
+      tapeRow('Last 4 weeks', { t: A.form.map(x => fmt(x, 0)).join(' · '), v: 0 }, { t: B.form.map(x => fmt(x, 0)).join(' · '), v: 0 }),
+      tapeRow('H2H this season', { t: seasonSeries.split('-')[0] || '—', v: 0 }, { t: seasonSeries.split('-')[1] || '—', v: 0 }),
+      tapeRow('All-time H2H', { t: String(A.h2h), v: A.h2h }, { t: String(B.h2h), v: B.h2h }, allTime ? 'hi' : null),
+      tapeRow('Career titles', { t: String(A.titles), v: A.titles }, { t: String(B.titles), v: B.titles }, 'hi'),
+    ]));
+    card.appendChild(el('div', { class: 'champ-cols' }, [A, B].map(x => el('div', { class: 'champ-col' }, [
+      el('h3', { class: 'champ-h' }, `${x.name}'s road to the final`),
+      ...x.road.map(r => el('div', { class: 'champ-li' }, r)),
+      el('h3', { class: 'champ-h' }, 'Star power'),
+      ...x.stars.map(r => el('div', { class: 'champ-li' }, r)),
+    ]))));
+    holder.appendChild(card);
+  }
+
+  let scores = await finalScores();
+  draw(scores);
+  clearInterval(champWeekTimer);
+  if (!final.w && Number(state.week) >= finalWeek) {
+    champWeekTimer = setInterval(async () => {
+      if (!document.getElementById('tab-home').classList.contains('active')) return;
+      scores = await finalScores();
+      draw(scores);
+    }, 60000);
   }
 }
 function statCard(val, lbl, isText, id) {

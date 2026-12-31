@@ -364,6 +364,29 @@ select:focus, input:focus{outline:2px solid var(--jumpsuit); outline-offset:1px;
 .recap-prose{font-family:'Archivo',sans-serif; font-size:14.5px; line-height:1.65; color:var(--paper); white-space:pre-wrap;}
 .recap-prose::first-letter{font-family:'Oswald',sans-serif; font-size:38px; color:var(--jumpsuit-bright); float:left; line-height:0.8; margin-right:6px;}
 
+/* ===== CHAMPIONSHIP WEEK CARD ===== */
+.champ-card{border:2px solid var(--brass); background:radial-gradient(ellipse 700px 300px at 50% -10%, rgba(191,193,194,0.16), transparent 70%), var(--concrete);}
+.champ-kicker{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--jumpsuit-bright); text-align:center; margin-bottom:10px;}
+.champ-crowned{font-family:'Oswald',sans-serif; font-size:clamp(30px,7vw,46px); text-align:center; color:var(--brass); letter-spacing:1px;}
+.champ-sub{text-align:center; color:var(--paper-dim); margin:4px 0 12px;}
+.champ-fight{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin:6px 0 12px;}
+.champ-side{text-align:center;}
+.champ-seed{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--brass); text-transform:uppercase; letter-spacing:1px;}
+.champ-name{font-family:'Oswald',sans-serif; font-size:clamp(20px,6vw,44px); line-height:1.05; color:var(--paper); text-transform:uppercase; letter-spacing:0.5px;}
+.champ-rec{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--paper-dim);}
+.champ-score{font-family:'Oswald',sans-serif; font-size:clamp(28px,7vw,40px); color:var(--jumpsuit-bright); margin-top:4px;}
+.champ-vs{font-family:'Oswald',sans-serif; font-size:22px; color:var(--jumpsuit); border:2px solid var(--jumpsuit); border-radius:50%; width:48px; height:48px; display:flex; align-items:center; justify-content:center;}
+.champ-hype{border-left:3px solid var(--jumpsuit); padding:4px 12px; margin:12px 0; font-size:14px; line-height:1.55;}
+.champ-hype p{margin:6px 0;}
+.champ-h{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--brass); margin:16px 0 6px;}
+.tape-row{display:grid; grid-template-columns:1fr minmax(90px,auto) 1fr; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); font-family:'IBM Plex Mono',monospace; font-size:12.5px;}
+.tape-lbl{text-align:center; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--paper-dim);}
+.tape-val{color:var(--paper);}
+.tape-val.right{text-align:right;}
+.tape-val.edge{color:var(--jumpsuit-bright); font-weight:700;}
+.champ-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.champ-li{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--paper); padding:3px 0;}
+@media (max-width:640px){ .champ-cols{grid-template-columns:1fr;} .tape-row{font-size:11px;} }
 /* ===== FOOTER ===== */
 footer{
   text-align:center; padding:30px 20px; font-family:'IBM Plex Mono',monospace;
@@ -445,7 +468,7 @@ footer{
 <footer>HMPFL DEPT. OF CORRECTIONS · RECORDS DIVISION · DATA FROM SLEEPER API + LEAGUE ARCHIVES</footer>
 
 <!-- Bump ?v= whenever app.js or data.js changes so phones fetch the new copy instead of a cached one. -->
-<script src="data.js?v=2026-11-01"></script>
-<script src="app.js?v=2026-11-01"></script>
+<script src="data.js?v=2026-12-31"></script>
+<script src="app.js?v=2026-12-31a"></script>
 </body>
 </html>
